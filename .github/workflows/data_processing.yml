@@ -1,0 +1,25 @@
+name: Data Processing Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  process-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Simulate data processing
+        run: |
+          echo "Starting data processing..."
+          # Simulate occasional failure
+          if (( RANDOM % 5 == 0 )); then
+            echo "Error: data parsing error encountered!"
+            exit 1
+          else
+            echo "Data processing completed successfully."
+          fi
